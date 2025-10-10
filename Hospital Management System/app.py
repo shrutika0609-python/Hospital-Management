@@ -7,13 +7,9 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///hospital.db'
 db.init_app(app)
 
 with app.app_context():
-     db.create_all()
-
-     
-     
-     
-
-
+     db.create_all()  
+ 
+@app.
         
         
 if __name__ == '__main__':

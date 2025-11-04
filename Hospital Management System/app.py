@@ -49,8 +49,7 @@ def login():
                password=request.form['password']
                doctor=Doctor.query.filter(Doctor.username==username,Doctor.password==password).first()
                session['doctor_id']=doctor.id              
-               if doctor:
-                   
+               if doctor:                   
                     return redirect('/doctor/dashboard')
                else:
                     return render_template('login.html')

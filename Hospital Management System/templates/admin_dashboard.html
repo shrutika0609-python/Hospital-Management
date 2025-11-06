@@ -19,8 +19,7 @@
         <li class="nav-item"><a class="nav-link" href="/admin/dashboard/manageappointments">Manage Appointments</a></li>     
       </ul>      
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item me-2">
-           <button type="button" class="btn btn-outline-success me-2" data-bs-toggle="modal" data-bs-target="#searchModal">Search</button>   
+        <li class="nav-item me-2">             
             <button type="button" class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#createDoctorModal">Create</button>        
            <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button> 
           
@@ -101,13 +100,53 @@
 
       {% if section =='home' %}
       <h3>Welcome, Admin</h3>
+      <div class="container mt-4">
+      <div class="row text-center justify-content-center"> 
+     <!-- Total Doctors -->
+      <div class="col-md-4 col-sm-12">
+      <div class="card shadow-sm border-0 bg-light h-100">
+      <div class="card-body">
+      <h5 class="card-title text-primary">Total Doctors</h5>
+        <h3>{{ total_doctor }}</h3>
+      </div>
+      </div>
+      </div>
+
+    <!-- Total Patients -->
+      <div class="col-md-4 col-sm-12">
+      <div class="card shadow-sm border-0 bg-light h-100">
+      <div class="card-body">
+      <h5 class="card-title text-primary">Total Patients</h5>
+      <h3>{{ total_patient }}</h3>
+      </div>
+      </div>
+     </div>
+
+    <!-- Total Appointments -->
+      <div class="col-md-4 col-sm-12">
+      <div class="card shadow-sm border-0 bg-light h-100">
+      <div class="card-body">
+      <h5 class="card-title text-primary">Total Appointments</h5>
+      <h3>{{ total_appointment }}</h3>
+      </div>
+      </div>
+      </div>
+      </div>
+      </div>
       {% endif %}
 
       {% if section == 'doctor' %}
       <div>
       <form class="form-inline" action="/doctorsearch" method="POST">
-        <input class="form-control mr-sm-2" name="search_term" type="search" placeholder="Search">
-        <button class="btn btn-outline-success my-sm-0" type="submit">Search</button>
+       <div class="form-group">
+        <label for="filterby">Filter By</label>
+        <select class="form-control" id="filterby" name="filterby">
+        <option value="username">Username</option>
+        <option value="specialization">Specialization</option>
+        </select>
+       </div>
+       <input class="form-control mr-sm-2" name="search_term" type="search" placeholder="Search">
+       <button class="btn btn-outline-success my-sm-0" type="submit">Search</button>
       </form>
       </div>
       {% if doctors %}

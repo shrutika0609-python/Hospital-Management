@@ -26,7 +26,7 @@ with app.app_context():
                db.session.add(department)
      db.session.commit()
        
-@app.route('/', methods=['GET'])
+@app.route('/', methods=['GET']) 
 def home():     
      return render_template('login.html')
 
@@ -68,16 +68,19 @@ def login():
      else:
           return render_template('login.html')
      
-                       #Admin Dashboard
+                       #Admin Dashboard     
 
-@app.route('/admin/dashboard', methods=['GET'])         
+@app.route('/admin/dashboard', methods=['GET'])          
 def admin_dashboard():       
      if 'admin_id' in session:      
           admin=Admin.query.get(session['admin_id'])
-          doctors=Doctor.query.all()
+          doctors=Doctor.query.all()     
           patients=Patient.query.all()
           departments=Department.query.all()
-          return render_template('admin_dashboard.html',admin=admin,doctors=doctors,patients=patients,departments=departments, section='home')
+          total_doctor=Doctor.query.count()
+          total_patient=Patient.query.count()
+          total_appointment=Appointment.query.count()
+          return render_template('admin_dashboard.html',admin=admin,doctors=doctors,patients=patients,departments=departments, total_doctor=total_doctor,total_patient=total_patient,total_appointment=total_appointment,section='home')
      return redirect('/login')
 
 @app.route('/admin/dashboard/viewdoctors',methods=['GET'])
@@ -91,8 +94,8 @@ def admin_viewdoctors():
 def admin_viewpatients():   
      if 'admin_id' not in session:
         return redirect('/login')    
-     patient=Patient.query.all()
-     return render_template('admin_dashboard.html',patient=patient,section='patient')
+     patients=Patient.query.all()
+     return render_template('admin_dashboard.html',patients=patients,section='patient')
         
 @app.route('/admin/dashboard/manageappointments',methods=['GET'])
 def admin_appointments():
@@ -115,15 +118,38 @@ def admin_createdoctor():
           db.session.add(doctor)
           db.session.commit()             
           return redirect('/admin/dashboard/viewdoctors')
-     return render_template('admin_dashboard.html')
-            
-@app.route('/doctorsearch',methods=['GET','POST'])   
-def doctor_search():
-     if 'admin_id' not in session:   
-          return redirect('/login')       
-     doctors=Doctor.query.filter_by(status=True).all()   
-     return render_template('admin_dashboard.html',doctors=doctors)  
+     return render_template('admin_dashboard.html')                  
 
+@app.route('/doctorsearch', methods=['GET', 'POST'])
+def doctor_search():
+    if 'admin_id' not in session:
+        return redirect('/login')    
+    doctors = Doctor.query.filter_by(status=True)
+    if request.method == 'POST':
+        filterby = request.form.get('filterby')
+        search_term = request.form.get('search_term')
+        if filterby == 'username':
+            doctors = doctors.filter(Doctor.username.ilike(f'%{search_term}%'))
+        elif filterby == 'specialization':
+            doctors = doctors.filter(Doctor.specialization.ilike(f'%{search_term}%'))    
+    doctors = doctors.all()
+    return render_template('admin_dashboard.html', doctors=doctors,section='doctor')
+
+@app.route('/updatedoctor',methods=['POST'])
+def update_doctor(doctor_id):
+     if request.method=='POST':
+          username=request.form['username']
+          password=request.form['password']
+          specialization=request.form['specialization']
+          email=request.form['email']
+          department_id=request.form['department_id']
+          doctors=Doctor.query.filter_by(id=doctor_id).first()
+          doctors.username=username
+          doctors.password=password
+          doctors.specialization=specialization
+          doctors.email=email
+          doctors.department_id=department_id
+          db.session.commit()
 @app.route('/patientsearch',methods=['GET','POST'])
 def patient_search():
      if 'admin_id' not in session:    

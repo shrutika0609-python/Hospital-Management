@@ -12,12 +12,7 @@ class Department(db.Model):
     name=db.Column(db.String(30),unique=True,nullable=False)
     description=db.Column(db.String(60))
     doctors=db.relationship('Doctor',backref='department',lazy=True)
-    @property
-    def doctors_registered(self):
-        return len(self.doctors)  #used to calculate count of doctors in each  department
-                                    #cardiology = Department.query.first()
-                                      #print(cardiology.doctors_registered)
-
+    
 class Doctor(db.Model):
     id=db.Column(db.Integer,primary_key=True,autoincrement=True)
     username=db.Column(db.String(30),nullable=False)
@@ -48,7 +43,6 @@ class Appointment(db.Model):
     status=db.Column(db.String(15),nullable=False,default='Booked')  #booked/completed/cancelled
     treatment=db.relationship('Treatment',backref='appointment',uselist=False)#uselist means one-to-one relationship
     
-
 
 class Treatment(db.Model):
     id=db.Column(db.Integer,primary_key=True,autoincrement=True)

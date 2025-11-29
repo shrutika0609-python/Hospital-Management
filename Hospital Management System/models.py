@@ -10,13 +10,15 @@ class Admin(db.Model):
 class Department(db.Model):
     id=db.Column(db.Integer,primary_key=True,autoincrement=True)
     name=db.Column(db.String(30),unique=True,nullable=False)
-    description=db.Column(db.String(60))
+    description=db.Column(db.String(100))
     doctors=db.relationship('Doctor',backref='department',lazy=True)
     
 class Doctor(db.Model):
     id=db.Column(db.Integer,primary_key=True,autoincrement=True)
     username=db.Column(db.String(30),nullable=False)
     specialization=db.Column(db.String(30),nullable=False)
+    description=db.Column(db.String(50),nullable=False)
+    experience=db.Column(db.Integer,nullable=False)
     email=db.Column(db.String(35),unique=True,nullable=False)
     password=db.Column(db.String(15),nullable=False) 
     status = db.Column(db.Boolean, default=True)   
@@ -54,10 +56,10 @@ class Treatment(db.Model):
 class Availability(db.Model):
     id=db.Column(db.Integer,primary_key=True,autoincrement=True)
     doctor_id = db.Column(db.Integer, db.ForeignKey('doctor.id'), nullable=False)
-    date=db.Column(db.Date,nullable=False)
-    time=db.Column(db.Time,nullable=False)
+    date=db.Column(db.String,nullable=False)
+    time=db.Column(db.String,nullable=False)
     availability=db.Column(db.Boolean,nullable=False,default=False)
-    appointments=db.relationship('Appointment',backref='availability',cascade='all,delete-orphan')
+    appointments=db.relationship('Appointment',backref='availability',lazy=True)
 
 
 

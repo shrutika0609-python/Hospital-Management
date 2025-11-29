@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+                                                           <!--Navbar of patient dashboard-->
+    <nav class="navbar navbar-expand-sm navbar-light bg-light px-3" style="position: fixed; top: 0; left: 0; right: 0; 
+                 border-bottom: 2px solid black; background-color: lightblue !important; z-index: 1000;">
+    <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/patient/dashboard"></a>    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>                                                                            
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto">            
+        <li class="nav-item"><a class="nav-link" href="/patient/dashboard">Home</a></li>           
+        <li class="nav-item"><a class="nav-link" href="/patient/dashboard/department">Department</a></li> 
+        {% if doctor %}         
+        <li class="nav-item"><a class="nav-link" href="/patient/dashboard/book/{{ doctor.id }}">Book Appointment</a></li>       
+        {% endif %}
+        <li class="nav-item"><a class="nav-link" href="/patient/dashboard/history">View History</a></li>           
+      </ul>      
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item me-2">             
+            <button type="button" class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#editPatientModal">Profile</button>        
+           <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button> 
+          
+        </li>
+      </ul>
+      </div>
+      </div>
+      </nav>     <!--Navbar End-->
+        
+                                                                                <!--modal to update profile of patient-->
+      <div class="container">
+      <div class="modal fade" tabindex="-1" id="editPatientModal">
+       <div class="modal-dialog">
+       <div class="modal-content">
+        <form method="POST" action="{{ url_for('edit_patient', patient_id=patient.id) }}">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Patient</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="form-group mb-2">
+              <label>Username:</label>
+              <input type="text" class="form-control" name="username"value="{{ patient.username }}" required>
+            </div>
+            <div class="form-group mb-2">
+              <label>Password:</label>
+              <input type="password" class="form-control" name="password" placeholder="enter password" required>
+             </div>
+            <div class="form-group mb-2">
+              <label>Age:</label>
+              <input type="text" class="form-control" name="age"value="{{ patient.age }}" required>
+            </div>
+            <div class="form-group mb-2">
+              <label>Gender:</label>
+              <input type="text" class="form-control" name="gender"value="{{ patient.gender }}" required>
+            </div>
+            <div class="form-group mb-2">
+              <label>Contact:</label>
+              <input type="text" class="form-control" name="contact"value="{{ patient.contact }}" required>
+            </div>
+            <div class="form-group mb-2">
+              <label>Email:</label>
+              <input type="email" class="form-control" name="email"value="{{ patient.email }}" required></div>            
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary">Update</button>
+          </div>
+          </form>
+         </div>  
+         </div>    
+         </div>    
+         </div> <!--Modal end-->
+
+                                                                                      <!--Modal for patient logout-->
+        <div class="modal" tabindex="-1" id="logoutModal">
+        <div class="modal-dialog">
+        <div class="modal-content">
+          <form method="GET" action="{{url_for('patient_logout')}}">
+          <div class="modal-header">
+          <h5 class="modal-title">Logout</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+                <p>Are you sure?</p>
+        </div>
+        <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-danger">Logout</button>
+          </form>
+        </div>
+        </div>
+        </div>
+        </div>  <!--End of patient logout-->     
+     
+
+
+
+      <div class="container" style="margin-top:100px;">   <!--this is code related to tab-->
+
+        {% if section == 'home' %}
+
+        <h3>Welcome, {{ patient.username }}</h3>
+        {% if upcoming_appointment %}
+        <table class="table table-bordered">                         <!--home page-->
+          <thead class="table-light">
+            <tr>
+              <th style="background-color: lightgoldenrodyellow !important;">Sr.No.</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Doctor Name</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Department</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Date</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Time</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for appointment in upcoming_appointment %}
+            <tr>
+              <td>{{ loop.index }}</td>
+              <td>{{appointment.availability.doctor.username }}</td>
+              <td>{{ appointment.availability.doctor.department.name }}</td>
+              <td>{{ appointment.availability.date }}</td>
+              <td>{{ appointment.availability.time }}</td>
+              <td>
+                <button type="button" class="btn btn-outline-danger me-2" data-bs-toggle="modal" data-bs-target="#cancelModal{{ appointment.id }}">Cancel</button>  
+              </td>
+            </tr>
+             <!--Modal for cancel appointment-->        
+           <div class="modal fade" id="cancelModal{{ appointment.id }}" tabindex="-1">
+           <div class="modal-dialog">
+           <div class="modal-content">
+           <form method="POST" action="/cancelappointment/{{ appointment.id }}">
+           <div class="modal-header">
+           <h5 class="modal-title">Confirm Cancel</h5>
+           <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+           </div>
+           <div class="modal-body">  Cancel</div>
+          <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">No</button>
+          <button type="submit" class="btn btn-danger btn-sm">Yes</button>
+          </div>
+         </form>
+         </div>
+         </div>
+         </div>
+            {% endfor %}
+          </tbody>
+        </table>
+       
+        {% endif %}
+        {% endif %}
+
+       {% if section == 'department' %}        
+        {% if departments %}                                      <!--Department tab of hospital-->
+        <!-- Department Table -->
+        <table class="table table-bordered">
+        <thead class="table-light">
+        <tr>
+        <th style="background-color: lightgoldenrodyellow !important;">ID</th>
+        <th style="background-color: lightgoldenrodyellow !important;">Department Name</th>
+        <th style="background-color: lightgoldenrodyellow !important;">Action</th>
+        </tr>
+          </thead>
+        <tbody>
+          {% for department in departments %}
+          <tr>
+          <td>{{ department.id }}</td>
+          <td>{{ department.name }}</td>
+          <td>
+          <button type="button" class="btn btn-outline-success me-2"  data-bs-toggle="modal" data-bs-target="#viewModal{{ department.id }}">View Details
+            </button>
+            </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        
+        {% endif %}
+
+        <!--  Modal for each department -->
+        {% for department in departments %}
+      <div class="modal fade" id="viewModal{{ department.id }}" tabindex="-1">
+     <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ department.name }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body"><p>{{ department.description }}</p>
+
+        <h5 class="mt-3">Doctors in {{ department.name }}</h5>
+        {% set doctors = department_doctors[department.id] %}
+        {% if doctors %}
+
+        <table class="table table-bordered">
+          <thead class="table-light">
+            <tr>
+              <th style="background-color: lightgoldenrodyellow !important;">ID</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Name</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Specialization</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Email</th>
+              <th style="background-color: lightgoldenrodyellow !important;">Availability</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for doctor in doctors %}
+            <tr>
+              <td>{{ doctor.id }}</td>
+              <td>{{ doctor.username }}</td>
+              <td>{{ doctor.specialization }}</td>
+              <td>{{ doctor.email }}</td>
+              <td>
+                <a href="/patient/dashboard/book/{{ doctor.id }}" class="btn btn-sm btn-outline-success">Check Availability </a>
+                <a href="?doctor_id={{ doctor.id }}" class="btn btn-sm btn-outline-success">View details </a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+         
+        {% endif %}
+
+      </div>
+      </div> 
+     </div> 
+     </div>    
+    {% endfor %}  
+    
+     {% if doctor %}
+    <div class="container" style="margin-top: 40px; max-width:800px;">
+      <div class="card shadow">
+        <h5 class="card-header bg-primary text-white">Doctor Details</h5>
+        <div class="card-body">
+          <h4>{{ doctor.username }}</h4>                                       
+          <p>
+            <strong>Specialization:</strong> {{ doctor.specialization }}<br>
+            <strong>Email:</strong> {{ doctor.email }}<br>
+            <strong>Department:</strong> {{ doctor.department.name }}<br>
+            {% if doctor.description %}
+              <strong>Description:</strong> {{ doctor.description }}<br>
+            {% endif %}
+            {% if doctor.experience %}
+              <strong>Experience:</strong> {{ doctor.experience }} years<br>
+            {% endif %}
+          </p>
+          <a href="/patient/dashboard/department" class="btn btn-secondary">Back</a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+   {% endif %}     
+
+   {% if section == 'book' %}
+   <div class="container mt-5">
+  <h2 class="text-center mb-3">Available Slots</h2>
+  {% if slots %}                                                 <!--Book appointment of specific doctor-->
+  <form method="POST">
+    <table class="table table-striped text-center">
+      <thead>
+        <tr>
+          <th style="background-color: lightgoldenrodyellow !important;">Date</th>
+          <th style="background-color: lightgoldenrodyellow !important;">Time</th>
+          <th style="background-color: lightgoldenrodyellow !important;">Book</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for slot in slots %}
+        <tr>
+          <td>{{ slot.date }}</td>
+          <td>{{ slot.time }}</td>
+          <td>
+            <button type="submit" name="availability_id" value="{{ slot.id }}" class="btn btn-outline-success btn-sm"{% if not slot.availability %}disabled{% endif %}>
+              Book
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      </table>
+     </form>
+     
+     {% endif %}
+   </div>
+   {% endif %}
+
+  </div>
+   {% if section =='history' %}
+    <div class="container">
+      <h2 class="text-center">Patient Visit History</h2>
+      <h4><b>Patient:</b> {{patient.username}}</h4>
+      
+      {% if visits %}
+      <table class="table table-bordered">
+  <thead>
+    <tr>
+      <th style="background-color: lightgoldenrodyellow !important;">Visit No.</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Doctor</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Department</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Date</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Time</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Diagnosis</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Prescription</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for visit in visits %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ visit.doctor.username }}</td>
+      <td>{{ visit.doctor.department.name }}</td>
+      <td>{{ visit.availability.date }}</td>
+      <td>{{ visit.availability.time }}</td>
+      <td>{{ visit.treatment.diagnosis }}</td>
+      <td>{{ visit.treatment.prescription }}</td>
+      <td>{{ visit.treatment.notes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+   </table>   
+    {% endif %}
+    {% endif %}
+{% endblock %}
+

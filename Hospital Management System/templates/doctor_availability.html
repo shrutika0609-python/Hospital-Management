@@ -1,29 +1,65 @@
-<!-- <!DOCTYPE html>
-<html>
-    <head>
-        <title></title>Availability</title></head>
-    <body>
-        <form action="/doctoravailability" method="POST">
-            <table >
-                <tr><th>Date</th>
-                {% for slot in slots %}
-                  <th> {{slot}}</th>
-                {% endfor %}</tr>
-                {% for day in days %}
-                <tr> <td>{{day}}</td>
-                 {% for slot in slots %} -->
-                     <!-- {% set keys=(day,slot) %}
-                    <td><input type="checkbox" name="{{day}}_{{slot}}" {% if availability_dict[key] %} checked {% endif %}></td>
-                    {% endfor %}
-                </tr>
-                {% endfor %}
-            </table>
-                <button type="submit">Submit</button>
+{% extends "base.html" %}
 
+{% block title %}Doctor Availability{% endblock %}
 
+{% block content %}
+<nav class="navbar navbar-expand-sm navbar-light bg-light px-3" style="position: fixed; top: 0; left: 0; right: 0; 
+                 border-bottom: 2px solid black; background-color: lightblue !important; z-index: 1000;">
+    <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="/doctor/dashboard"></a>    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>                                              <!--Navbar of doctor Dashboard-->
+    </button>    
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto">            
+        <li class="nav-item"><a class="nav-link" href="/doctor/dashboard">Home</a></li>           
+        <li class="nav-item"><a class="nav-link" href="/doctor/dashboard/availability">Availability </a></li>           
+        <li class="nav-item"><a class="nav-link" href="/doctor/dashboard/assignedpatients">Assigned Patient</a></li>                 
+      </ul>      
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item me-2">      
+           <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#logoutModal">Logout</button>          
+        </li>
+      </ul>
+      </div>
+      </div>
+      </nav>     <!--Navbar End-->
+      
+<div class="container">
+  <br><br>
+  <h3>Doctor's Availability (Next 7 Days)</h3>
+  <form method="POST">
+    <table class="table table-bordered text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>Date</th>
+          {% for slot in slots %}
+            <th>{{ slot }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for day in days %}
+        <tr>
+          <td><b>{{ day }}</b></td>
+          {% for slot in slots %}
+            {% set key = (day, slot) %}
+            <td>
+              <input type="checkbox" name="{{ day }}_{{ slot }}" {% if availability_dict.get(key) %}checked{% endif %}>
+            </td>
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="/doctor/dashboard" class="btn btn-secondary">Back</a>
 
-            
-
-        </form>
-    </body>
-</html> -->
+  </form>
+  
+ 
+  
+  
+</div>
+{% endblock %}

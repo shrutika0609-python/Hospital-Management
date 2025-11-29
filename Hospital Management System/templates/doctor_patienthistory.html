@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Patient history {% endblock %}
+{% block content %}
+
+<div class="container mt-4">
+      <h2 class="text-center mt-4" style="color:red">Patient Visit History</h2>             <!--view patient history -->
+      <h4 style="color:rgb(0, 145, 255)"><b>Patient:</b> {{patient.username}}</h4>
+      
+      {% if visits %}
+      <div class="table-responsive mt-3">
+        <form method="GET">
+      <table class="table table-bordered">
+       <thead>
+      <tr>
+       <th style="background-color: lightgoldenrodyellow !important;">Visit No.</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Doctor</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Department</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Date</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Time</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Diagnosis</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Prescription</th>
+      <th style="background-color: lightgoldenrodyellow !important;">Notes</th>
+       </tr>
+    </thead>
+  <tbody>
+    {% for visit in visits %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ visit.doctor.username }}</td>
+      <td>{{ visit.doctor.department.name }}</td>
+      <td>{{ visit.availability.date }}</td>
+      <td>{{ visit.availability.time }}</td>
+      <td>{{ visit.treatment.diagnosis }}</td>
+      <td>{{ visit.treatment.prescription }}</td>
+      <td>{{ visit.treatment.notes }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+   </table>  </div> 
+   <a href="/doctor/dashboard/assignedpatients" class="btn btn-secondary">Back</a>
+    {% endif %}
+ 
+ </form>
+    {% endblock %}

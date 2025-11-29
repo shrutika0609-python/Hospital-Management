@@ -291,6 +291,8 @@ def appointment_search():
     return render_template('admin_dashboard.html',appointments=appointments,section='appointments')      
 
 
+
+
 @app.route('/adminlogout',methods=['GET'])
 def admin_logout():
      session.pop('admin_id',None)                                                               #admin logout

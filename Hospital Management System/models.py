@@ -38,6 +38,7 @@ class Patient(db.Model):
     email=db.Column(db.String(20),unique=True,nullable=False)    
     appointments=db.relationship('Appointment',backref='patient',lazy=True)
 
+
 class Appointment(db.Model):
     id=db.Column(db.Integer,primary_key=True,autoincrement=True)
     patient_id=db.Column(db.Integer,db.ForeignKey("patient.id"),nullable=False)

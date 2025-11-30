@@ -383,7 +383,7 @@ def cancel_patientappointment(appointment_id):
           db.session.commit()
      return redirect('/patient/dashboard')
 
-
+      
 @app.route('/patientlogout',methods=['GET'])
 def patient_logout():
      session.pop('patient_id',None)                                                   #patient logout
@@ -431,7 +431,7 @@ def patient_assigned():
           return redirect("/login")    
      doctor=Doctor.query.get(session['doctor_id'])                    #view assigned patient details 
      departments=Department.query.all()        
-     assigned_patients=Patient.query.join(Appointment).filter(Appointment.doctor_id==doctor.id,Appointment.status=='Booked').all()
+     assigned_patients=Patient.query.join(Appointment).filter(Appointment.doctor_id==doctor.id,Appointment.status!='Cancelled').all()
      return render_template('doctor_dashboard.html',doctor=doctor,departments=departments,assigned_patients=assigned_patients,section='assigned_patients')
 
 @app.route('/update_patient_history/<int:appointment_id>',methods=['POST'])

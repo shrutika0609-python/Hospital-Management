@@ -483,7 +483,7 @@
                 {% endif %}
             </td>
             <td>              
-                <button class="btn btn-success" data-bs-toggle="modal"data-bs-target="#completeModal{{ appointment.id }}">Complete</button>               
+                <button class="btn btn-primary" data-bs-toggle="modal"data-bs-target="#completeModal{{ appointment.id }}">Complete</button>               
                 <button class="btn btn-warning "  data-bs-toggle="modal" data-bs-target="#cancelModal{{ appointment.id }}"> Cancel</button>                
                 <button class="btn btn-danger "   data-bs-toggle="modal"  data-bs-target="#deleteModal{{ appointment.id }}"> Delete</button>               
                <a href="{{ url_for('patient_details', patient_id=appointment.patient.id) }}"  class="btn btn-outline-primary">View details</a>

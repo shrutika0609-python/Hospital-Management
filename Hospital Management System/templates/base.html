@@ -7,60 +7,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
     </head>
 
-    <body> 
-        
-
-        <!-- <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav mr-auto">
-            {% if session.get('usertype')=='Admin' %}
-                <li class="nav-item active">
-                <a class="nav-link" href="/admin/dashboard">Home </a>
-            </li>           
-            <li class="nav-item active">
-                <a class="nav-link" href="/admin/dashboard/viewdoctors">Registered Doctors </a>
-            </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="/admin/dashboard/viewpatients">View Patients</a>
-            </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="/admin/dashboard/manageappointments">Manage Appointments </a>
-            </li>
-            <li class="nav-item active">
-                <a class="nav-link-danger" href="/logout">Logout </a>
-            </li>
-            
-           {% elif session.get('usertype')=='Doctor' %}
-                <li class="nav-item active">
-                <a class="nav-link" href="/doctor/dashboard">Home </a>
-            </li>           
-            <li class="nav-item active">
-                <a class="nav-link" href="/doctor/dashboard/appointments">Appointments </a>
-            </li>
-            <li class="nav-item active">
-                <a class="nav-link" href="/admin/dashboard/update_history">Update History</a>
-            </li>
-            <li class="nav-item active">
-                <a class="nav-link-danger" href="/logout">Logout </a>
-            </li>
-            {% elif session.get('usertype')=='Patient' %}
-                <li class="nav-item active">
-                <a class="nav-link" href="/patient/dashboard">Home </a>
-              </li>           
-              <li class="nav-item active">
-                <a class="nav-link" href="/patient/dashboard/book">Book Appointment </a>
-              </li>
-               <li class="nav-item active">
-                <a class="nav-link" href="/patient/dashboard/history">View History</a>
-                </li>
-                <li class="nav-item active">
-                <a class="nav-link-danger" href="/logout">Logout </a>
-            </li> -->
-             
-           {% endif %}
-           </ul>
-       </div>
-        </nav>        -->
-
+    <body>        
         <div class="container mt-4">  <!--this is for content-->
             {% block content %}
             {% endblock %}

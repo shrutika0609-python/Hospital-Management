@@ -168,7 +168,7 @@
               <tr>
                 <td>{{loop.index}}</td>
                 <td>{{patient.username}}</td>
-                <a href="{{ url_for('patient_details_doctor ', patient_id=appointment.patient.id) }}"  class="btn btn-outline-primary">View details</a>
+                <td><a href="{{ url_for('patient_details_doctor', patient_id=patient.id) }}"  class="btn btn-outline-primary">View details</a></td>
               </tr>            
                          
               {% endfor %}

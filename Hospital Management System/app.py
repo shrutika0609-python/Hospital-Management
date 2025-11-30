@@ -1,4 +1,4 @@
-from flask import Flask,render_template,redirect,request,session,flash
+from flask import Flask,render_template,redirect,request,session
 from models import *
 from datetime import datetime,timedelta                
                            
@@ -121,7 +121,7 @@ def patient_details(patient_id):
      patient=Patient.query.get(patient_id)                              #view history of patients 
      departments=Department.query.all()        
      visits = (Appointment.query.join(Availability, Appointment.availability_id == Availability.id)
-        .join(Doctor, Appointment.doctor_id == Doctor.id).filter(Appointment.patient_id == patient.id,Appointment.status=='Booked')
+        .join(Doctor, Appointment.doctor_id == Doctor.id).filter(Appointment.patient_id == patient.id)
         .order_by(Availability.date.desc(), Availability.time.desc())
         .all())   
      appointments=Appointment.query.all()       
@@ -143,24 +143,8 @@ def admin_createdoctor():
           db.session.add(doctor)
           db.session.commit()             
           return redirect('/admin/dashboard/viewdoctors')
-     return render_template('admin_dashboard.html')        
-
-@app.route('/createpatient',methods=['GET','POST'])
-def admin_createpatient():   
-     if 'admin_id' not in session:               
-        return redirect('/login') 
-     if request.method=='POST':     
-          username=request.form['username']
-          password=request.form['password']   
-          age=request.form['age']                                        #patient register in admin dashboard 
-          gender=request.form['gender']
-          contact=request.form['contact']
-          email=request.form['email']   
-          patient=Patient(username=username,password=password,age=age,gender=gender,contact=contact,email=email)
-          db.session.add(patient)
-          db.session.commit()             
-          return redirect('/admin/dashboard/viewpatients')
-     return render_template('admin_dashboard.html')                  
+     return render_template('admin_dashboard.html')    
+              
 
 @app.route('/doctorsearch', methods=['GET', 'POST'])
 def doctor_search():
@@ -328,7 +312,7 @@ def patient_dashboard():                                                  # pati
      patient=Patient.query.get(session['patient_id'])                      
      departments=Department.query.all()      
      upcoming_appointment = Appointment.query.join(Availability).filter(Appointment.patient_id == patient.id,
-        Appointment.status != 'Cancelled',Appointment.status !='Completed').all()
+        Appointment.status=='Booked').all()
      
      return render_template('patient_dashboard.html',patient=patient,departments=departments,upcoming_appointment=upcoming_appointment,section='home')
    
@@ -399,6 +383,7 @@ def cancel_patientappointment(appointment_id):
           db.session.commit()
      return redirect('/patient/dashboard')
 
+
 @app.route('/patientlogout',methods=['GET'])
 def patient_logout():
      session.pop('patient_id',None)                                                   #patient logout
@@ -415,7 +400,7 @@ def doctor_dashboard():
           return redirect('/login')      
      doctor=Doctor.query.get(session['doctor_id'])          
      departments=Department.query.all()          
-     upcoming_appointment =Appointment.query.join(Availability).filter(Appointment.doctor_id==doctor.id,Appointment.status !='Cancelled').all()
+     upcoming_appointment =Appointment.query.join(Availability).filter(Appointment.doctor_id==doctor.id,Appointment.status=="Booked").all()
      return render_template('doctor_dashboard.html',doctor=doctor,departments=departments,upcoming_appointment=upcoming_appointment,section='home')  
 
 @app.route('/doctor/dashboard/availability',methods=['GET','POST'])
@@ -443,15 +428,15 @@ def doctor_availability():
 @app.route('/doctor/dashboard/assignedpatients',methods=['GET'])
 def patient_assigned():   
      if 'doctor_id' not in session:
-          return redirect("/login")
+          return redirect("/login")    
      doctor=Doctor.query.get(session['doctor_id'])                    #view assigned patient details 
-     departments=Department.query.all()
+     departments=Department.query.all()        
      assigned_patients=Patient.query.join(Appointment).filter(Appointment.doctor_id==doctor.id,Appointment.status=='Booked').all()
      return render_template('doctor_dashboard.html',doctor=doctor,departments=departments,assigned_patients=assigned_patients,section='assigned_patients')
 
 @app.route('/update_patient_history/<int:appointment_id>',methods=['POST'])
 def update_patient_history(appointment_id):
-     appointment =Appointment.query.get(appointment_id)
+     appointment =Appointment.query.get(appointment_id)     
      if appointment:                
           notes=request.form.get('notes')
           diagnosis=request.form.get('diagnosis')                          #update patient history 
@@ -490,7 +475,7 @@ def doctor_logout():
 @app.route('/viewpatientdetails_doctor/<int:patient_id>',methods=['GET'])
 def patient_details_doctor (patient_id):
      if 'doctor_id' not in session:
-          return redirect('/login')
+          return redirect('/login')  
      patient=Patient.query.get(patient_id)                              #view history of patients 
      departments=Department.query.all()        
      visits = (Appointment.query.join(Availability, Appointment.availability_id == Availability.id)

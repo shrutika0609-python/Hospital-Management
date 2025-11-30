@@ -23,8 +23,9 @@ class Doctor(db.Model):
     password=db.Column(db.String(15),nullable=False) 
     status = db.Column(db.Boolean, default=True)   
     department_id=db.Column(db.Integer, db.ForeignKey('department.id'))
-    appointments=db.relationship('Appointment',backref='doctor',lazy=True)
-    availabilities = db.relationship('Availability', backref='doctor', lazy=True)
+    appointments=db.relationship('Appointment',backref='doctor',lazy=True,cascade="all, delete-orphan")
+    availabilities = db.relationship('Availability', backref='doctor', lazy=True,cascade="all, delete-orphan")
+   
 
 class Patient(db.Model):  
     id=db.Column(db.Integer,primary_key=True,autoincrement=True)

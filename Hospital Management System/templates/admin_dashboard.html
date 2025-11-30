@@ -27,50 +27,7 @@
       </div>
       </nav>     <!--Navbar End-->
         
-        <!--Modal for Patient registration here button used is Add Patient -->
-      <div class="container">
-      <div class="modal" tabindex="-1" id ="createPatientModal">
-      <div class="modal-dialog">
-      <div class="modal-content">
-      <form method="POST" action="{{ url_for('admin_createpatient') }}">
-      <div class="modal-header">
-      <h5 class="modal-title">Register Patient</h5>
-      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-      <div class="form-group">
-        <label for="username">Username:</label>
-        <input type="text" class="form-control" id="username" placeholder="username" name="username" required>
-          </div>
-        <div class="form-group">
-        <label for="password">Password:</label>
-        <input type="password" class="form-control" id="password" placeholder="password" name="password" required>
-        </div>
-        <div class="form-group">
-        <label for="age">Age:</label>
-        <input type="number" class="form-control" id="age" placeholder="age" name="age" required>
-        </div>
-        <div class="form-group">
-        <label for="gender">Gender:</label>
-        <input type="text" class="form-control" id="gender" placeholder="gender" name="gender" required>
-        </div>
-        <div class="form-group">
-        <label for="contact">Contact</label>
-        <input type="tel" class="form-control" id="contact" placeholder="contact" name="contact" required>
-        </div>
-        <div class="form-group">
-        <label for="email">Email:</label>
-        <input type="email" class="form-control" id="email" placeholder="email" name="email" required>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="submit" class="btn btn-primary">Create</button>
-        </div>
-        </form>
-          </div>
-        </div>
-        </div>
-          </div>   <!--end fo registration form -->
+       
         
         <!--Modal for doctor registration here button used is create -->
       <div class="container">
@@ -228,9 +185,9 @@
             <td>{{ doctor.department.name }}</td>
             <td>{{ doctor.email }}</td>
             <td>
-                <button type="button" class="btn btn-outline-success me-2" data-bs-toggle="modal" data-bs-target="#editModal-{{ doctor.id }}">Edit</button>  
-                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-{{ doctor.id }}">Delete</button> 
-                <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#blacklistModal-{{ doctor.id }}">Blacklist</button>      
+                <button type="button" class="btn btn-outline-success me-2" data-bs-toggle="modal" data-bs-target="#editModal{{ doctor.id }}">Edit</button>  
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ doctor.id }}">Delete</button> 
+                <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#blacklistModal{{ doctor.id }}">Blacklist</button>      
             </td>
         </tr>
         {% endfor %}
@@ -241,7 +198,7 @@
 
     <!--Edit doctor-->
     {% for doctor in doctors %}    
-    <div class="modal fade" tabindex="-1" id="editModal-{{ doctor.id }}">
+    <div class="modal fade" tabindex="-1" id="editModal{{ doctor.id }}">
     <div class="modal-dialog">
       <div class="modal-content">
         <form method="POST" action="/updatedoctor/{{ doctor.id }}">
@@ -297,7 +254,7 @@
 
      <!--delete doctor-->
      {% for doctor in doctors %}
-   <div class="modal fade" id="deleteModal-{{ doctor.id }}" tabindex="-1">
+   <div class="modal fade" id="deleteModal{{ doctor.id }}" tabindex="-1">
     <div class="modal-dialog">
     <div class="modal-content">
       <form method="POST" action="/delete_doctor/{{ doctor.id }}">
@@ -319,7 +276,7 @@
 
      <!--blacklist doctor-->
      {% for doctor in doctors %}
-    <div class="modal fade" id="blacklistModal-{{ doctor.id }}" tabindex="-1">
+    <div class="modal fade" id="blacklistModal{{ doctor.id }}" tabindex="-1">
     <div class="modal-dialog">
     <div class="modal-content">
       <form method="POST" action="/blacklist_doctor/{{ doctor.id }}">
@@ -340,9 +297,7 @@
     {% endif %}
 
     {% if section=='patient' %}
-    <div class="d-flex justify-content-end">                   
-            <button type="button" class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#createPatientModal">Add Patient</button>        
-      </div>
+    
     <div>
       <form class="form-inline" action="/patientsearch" method="POST">
        <div class="form-group">
@@ -381,9 +336,9 @@
             <td>{{ patient.contact  }}</td>
             <td>{{ patient.email  }}</td>
             <td>
-                <button type="button" class="btn btn-outline-success me-2" data-bs-toggle="modal" data-bs-target="#editModal-{{ patient.id }}">Edit</button>  
-                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal-{{ patient.id }}">Delete</button> 
-                <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#blacklistModal-{{ patient.id }}">Blacklist</button>      
+                <button type="button" class="btn btn-outline-success me-2" data-bs-toggle="modal" data-bs-target="#editModal{{ patient.id }}">Edit</button>  
+                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ patient.id }}">Delete</button> 
+                <button type="button" class="btn btn-outline-dark" data-bs-toggle="modal" data-bs-target="#blacklistModal{{ patient.id }}">Blacklist</button>      
             </td>
         </tr>
         {% endfor %}
@@ -396,7 +351,7 @@
 <!-- Edit Patient Modal -->
        {% for patient in patients %}
         <div class="container">
-        <div class="modal fade" tabindex="-1" id="editModal-{{ patient.id }}">
+        <div class="modal fade" tabindex="-1" id="editModal{{ patient.id }}">
        <div class="modal-dialog">
        <div class="modal-content">
         <form method="POST" action="/updatepatient/{{ patient.id }}">
@@ -440,7 +395,7 @@
        {% endfor %}
      <!--delete patient-->
      {% for patient in patients %}
-   <div class="modal fade" id="deleteModal-{{ patient.id }}" tabindex="-1">
+   <div class="modal fade" id="deleteModal{{ patient.id }}" tabindex="-1">
     <div class="modal-dialog">
     <div class="modal-content">
       <form method="POST" action="/delete_patient/{{ patient.id }}">
@@ -461,7 +416,7 @@
     {% endfor %}
     <!--blacklist patient-->
      {% for patient in patients %}
-    <div class="modal fade" id="blacklistModal-{{ patient.id }}" tabindex="-1">
+    <div class="modal fade" id="blacklistModal{{ patient.id }}" tabindex="-1">
     <div class="modal-dialog">
     <div class="modal-content">
       <form method="POST" action="/blacklist_patient/{{ patient.id }}">
